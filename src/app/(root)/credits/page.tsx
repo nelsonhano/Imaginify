@@ -12,7 +12,7 @@ import Checkout from "@/components/shared/Checkout";
 export const dynamic = "force-dynamic";
 
 const Credits = async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) redirect("/sign-in");
 

@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const ImageDetails = async ({ params }: SearchParamProps) => {
   const { id } = await params;
-  const { userId } = auth();
+  const { userId } = await auth();
 
   const image = await getImageById(id);
 

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 const Page = async ({ params }: SearchParamProps) => {
   const { id } = await params;
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) redirect("/sign-in");
 

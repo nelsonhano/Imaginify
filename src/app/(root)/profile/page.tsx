@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 const Profile = async ({ searchParams }: SearchParamProps) => {
   const resolvedSearchParams = await searchParams;
   const page = Number(resolvedSearchParams?.page) || 1;
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) redirect("/sign-in");
 

@@ -59,7 +59,7 @@ export async function getUserById(userId: string) {
 // USE CREDITS (SECURED)
 export async function updateCredits() {
     try {
-        const { userId: clerkId } = auth();
+        const { userId: clerkId } = await auth();
         if (!clerkId) throw new Error("Unauthorized");
 
         await connectToDatabase();

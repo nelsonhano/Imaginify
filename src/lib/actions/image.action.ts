@@ -21,7 +21,7 @@ export async function addImage({ image, userId, path}: AddImageParams) {
     try {
         await connectToDatabase();
 
-        const { userId: clerkId } = auth();
+        const { userId: clerkId } = await auth();
         if (!clerkId) throw new Error("Unauthorized");
 
         const currentUser = await User.findOne({ clerkId });
@@ -54,7 +54,7 @@ export async function updateImage({ image, userId, path }: UpdateImageParams) {
     try { 
         await connectToDatabase();
 
-        const { userId: clerkId } = auth();
+        const { userId: clerkId } = await auth();
         if (!clerkId) throw new Error("Unauthorized");
 
         const currentUser = await User.findOne({ clerkId });
@@ -88,7 +88,7 @@ export async function deleteImage(imageId: string) {
     try {
         await connectToDatabase();
 
-        const { userId: clerkId } = auth();
+        const { userId: clerkId } = await auth();
         if (!clerkId) throw new Error("Unauthorized");
 
         const currentUser = await User.findOne({ clerkId });

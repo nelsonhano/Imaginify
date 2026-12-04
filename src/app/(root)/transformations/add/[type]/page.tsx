@@ -18,7 +18,7 @@ const AddTransformationTypePage = async ({ params }: SearchParamProps) => {
 
   const { title, subTitle } = transformation;
 
-  const { userId } = auth();
+  const { userId } = await auth();
 
   if (!userId) redirect('/sign-in');
 
